@@ -1,9 +1,3 @@
-## About
-
-このプロジェクトは[GenomonPipeline](https://genomon-project.github.io/GenomonPagesR/)を簡単にお試しいただくことを目的としています。
-
-GenomonPipelineのインストールは非常に手間がかかるため、[docker](https://www.docker.com/)を利用してローカルマシンで実行できるようにしました。
-
 ## インストール方法
 
 ### 1. docker をインストールします。
@@ -39,16 +33,16 @@ Genomonの使用方法は本家と同じですので、詳しくは[Genomonド�
 
 ### 2. Genomon2を起動します。
 
-${data}にはサンプルとサンプルシートがおいてあるディレクトリ、${work}にはインストールで準備したデータベースディレクトリを指定します。
+${database}にはサンプルとサンプルシートがおいてあるディレクトリ、${work}にはインストールで準備したデータベースディレクトリを指定します。
 
 ```
-$ docker run -it -v ${data}:/database -v ${work}:/work aokad/Genomon2:latest
+$ docker run -it -v ${database}:/database -v ${work}:/work aokad/Genomon2:latest
 ```
 
 ### 3. GenomonPipelineを実行します。
 
 ```
-# GenomonPipeline dna /work/sample.csv /work/output /work/dna.genomon.cfg
+# genomon_pipeline dna /work/sample.csv /work/output /work/dna.genomon.cfg
 ```
 
  - [dna解析の場合](http://genomon.readthedocs.io/ja/latest/dna_command.html)
