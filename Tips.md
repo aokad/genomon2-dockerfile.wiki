@@ -12,7 +12,8 @@ Killが発生しているときにお試しください。
 ちなみに、[HGC](https://supcom.hgc.jp/japanese/)では50~100並列で実行できます。
 
 ```
-# genomon_pipeline dna /work/sample.csv /work/output /work/dna.genomon.cfg　--multiprocess 2
+# genomon_pipeline dna /work/sample.csv /work/output /work/dna.genomon.cfg　\
+--multiprocess 2
 ```
 
 ### 解析だけしたい
