@@ -1,5 +1,3 @@
-# GenomonPipeleine docker project
-
 ## About
 
 このプロジェクトは[GenomonPipeline](https://genomon-project.github.io/GenomonPagesR/)を簡単にお試しいただくことを目的としています。
