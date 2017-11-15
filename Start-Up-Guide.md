@@ -6,7 +6,7 @@
 
 ### 2. Genomonとデータベースをダウンロードします。
 
-コンソールで以下のように実行します。（Windowsの場合はdocker専用コンソールをご使用ください）
+コンソールで以下のように実行します。
 
 ```
 docker pull aokad/Genomon2:latest
@@ -54,3 +54,38 @@ ${work}/output に解析結果が出力されています。
 
  - [dna解析の場合](http://genomon.readthedocs.io/ja/latest/dna_output_info.html)
  - [rna解析の場合](http://genomon.readthedocs.io/ja/latest/rna_output_info.html)
+
+### 5. 片付け
+
+#### 使用済みのdocker コンテナを停止します。
+
+```
+$ docker ps
+
+$ docker stop
+```
+
+#### 停止したdocker コンテナを再開してアタッチします。
+
+```
+$ docker ps -a
+
+$ docker start
+
+$ docker exec -it "/bin/bash"
+```
+
+#### 使用済みのdockerコンテナとdocker imageを削除します。
+
+```
+$ docker ps
+
+$ docker stop
+
+$ docker rm
+
+$ docker images
+
+$ docker rmi
+```
+
