@@ -12,7 +12,7 @@ Jobとは各Taskにおけるサンプル毎の実際の解析処理です。
 たとえば、入力されたbamのリンクを作成する (link_import_bam) 場合、
 
 ```
-root@1999ec12be3c:/# genomon_pipeline dna /work/test5929_sample.csv /work/output /work/GenomonPipeline/dna_genomon.cfg
+root@1999ec12be3c:/# genomon_pipeline dna /work/sample.csv /work/output /work/dna_exome_genomon.cfg
 
 ________________________________________
 Tasks which will be run:
@@ -66,25 +66,33 @@ ruffus.ruffus_exceptions.RethrownJobError:
 ```
 
 
-## うまくいかないときの対処法
+## Advanced
 
 Genomonが実行環境として本来想定しているのは、メモリやディスクなどの資源を潤沢に積んだスーパーコンピュータですので、ローカルマシンで動作させようとすると少し手を打つ必要があります。
 
 また、ほとんどの解析ステージで5.3Gbyteの実行メモリを必要としますので、
 
-### 並列数を制限する
+### 並列数を上げる
 
-Genomonは複数サンプルを同時に解析できますが、並列数はマシンのコア数に依存しますので、実行時、以下のように設定します。
-Killが発生しているときにお試しください。
+Genomonは複数サンプルを同時に解析できますが、並列数はマシンのコア数に依存しますので、デフォルトで1にしています。
 
-以下は2並列にする場合です。(デフォルトは4)
+並列数を上げるには実行時、以下のように設定します。
+
+以下は2並列にする場合です。
 
 ```
-genomon_pipeline dna /work/sample.csv /work/output /work/dna.genomon.cfg \
+genomon_pipeline dna /work/sample.csv /work/output /work/dna_exome_genomon.cfg \
 --multiprocess 2
 ```
 
 なお、[HGC](https://supcom.hgc.jp/japanese/)では50~100並列で実行できます。
+
+
+## うまくいかないときの対処法
+
+Genomonが実行環境として本来想定しているのは、メモリやディスクなどの資源を潤沢に積んだスーパーコンピュータですので、ローカルマシンで動作させようとすると少し手を打つ必要があります。
+
+また、ほとんどの解析ステージで5.3Gbyteの実行メモリを必要としますので、相応のスペックのマシンを用意する必要があります。
 
 ### 解析だけしたい
 
@@ -118,10 +126,21 @@ HARDWARE/SOFTWARE REQUIREMENTS
 
 [DNA サンプル設定ファイルについて](http://genomon.readthedocs.io/ja/latest/dna_sample_csv.html)
 
+### 出力エラー
+
+マウントした領域 "/work" をgenomon_pipleine の出力に指定しているとエラーになることがあります。
+
+まず、以下のようにルートディレクトリ等コンテナ内部の領域に出力した後、"/work" に mv してみてください。
+
+```
+genomon_pipeline dna /work/sample.csv /output /work/dna_exome_genomon.cfg
+mv /output /work/
+```
+
+
 ### 表示される時刻がおかしい
 
 配布しているdockerイメージではタイムゾーンの設定をしていませんので、標準時刻が表示されます。
 
-以下のようにして変更できます。
 
 
