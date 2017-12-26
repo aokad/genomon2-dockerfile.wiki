@@ -9,52 +9,50 @@ Taskとは解析の工程を指します。各工程の解説は[Genomonドキ�
 
 Jobとは各Taskにおけるサンプル毎の実際の解析処理です。
 
-たとえば、入力されたbamのリンクを作成する (link_import_bam) 場合、
+以下は実際にサンプルを解析したときの例です。
 
 ```
-root@1999ec12be3c:/# genomon_pipeline dna /work/sample.csv /work/output /work/dna_exome_genomon.cfg
+root@02522d10e718:/work# genomon_pipeline dna /database/sample/dna/sample.csv /output_dna /database/config/dna_exome_genomon.cfg
 
 ________________________________________
 Tasks which will be run:
 
-# Task link_import_bam がキュー（実行待ち行列）に入りました
-Task enters queue = 'genomon_pipeline.dna_pipeline.link_import_bam'
-    # Job
-    Job  = [None -> 5929_pool8]
-    Job  = [None -> 5929_pool9]
-    Job  = [None -> 5929_tumor]
-    Job  = [None -> 5929_pool8] completed
-    Job  = [None -> 5929_pool1]
-    Job  = [None -> 5929_pool9] completed
-    Job  = [None -> 5929_pool2]
-    Job  = [None -> 5929_tumor] completed
-    Job  = [None -> 5929_pool3]
-    Job  = [None -> 5929_pool1] completed
-    Job  = [None -> 5929_pool4]
-    Job  = [None -> 5929_pool2] completed
-    Job  = [None -> 5929_pool5]
-    Job  = [None -> 5929_pool3] completed
-    Job  = [None -> 5929_pool6]
-    Job  = [None -> 5929_pool4] completed
-    Job  = [None -> 5929_pool7]
-    Job  = [None -> 5929_pool5] completed
-    Job  = [None -> 5929_pool10]
-    Job  = [None -> 5929_pool6] completed
-    Job  = [None -> 5929_control]
-    Job  = [None -> 5929_pool7] completed
-    Job  = [None -> 5929_pool10] completed
-    Job  = [None -> 5929_control] completed
-Completed Task = 'genomon_pipeline.dna_pipeline.link_import_bam'
-Task enters queue = 'genomon_pipeline.dna_pipeline.identify_mutations'
-    Job  = [[.../5929_tumor/5929_tumor.markdup.bam, .../5929_control/5929_control.markdup.bam, .../control_panel/panel1.control_panel.txt] -> .../5929_tumor/5929_tumor.genomon_mutation.result.filt.txt, .../mutation/5929_tumor]
-Task enters queue = 'genomon_pipeline.dna_pipeline.parse_sv'
-Uptodate Task = 'genomon_pipeline.dna_pipeline.parse_sv'
-Task enters queue = 'genomon_pipeline.dna_pipeline.merge_sv'
-    Job  = [[.../control_panel/panel1.control_info.txt, .../5929_pool1/5929_pool1.junction.clustered.bedpe.gz, .../5929_pool2/5929_pool2.junction.clustered.bedpe.gz, .../5929_pool3/5929_pool3.junction.clustered.bedpe.gz, .../5929_pool4/5929_pool4.junction.clustered.b
-edpe.gz, .../5929_pool5/5929_pool5.junction.clustered.bedpe.gz, .../5929_pool6/5929_pool6.junction.clustered.bedpe.gz, .../5929_pool7/5929_pool7.junction.clustered.bedpe.gz, .../5929_pool8/5929_pool8.junction.clustered.bedpe.gz, .../5929_pool9/5929_pool9.junction.clu
-stered.bedpe.gz, .../5929_pool10/5929_pool10.junction.clustered.bedpe.gz] -> .../non_matched_control_panel/panel1.merged.junction.control.bedpe.gz]
-Your job: mutation_call_20171114_071318_398930 has been submitted at Date/Time: 2017-11-14 07:13:18
-/bin/sh: 1: Syntax error: Unterminated quoted string
+
+Task enters queue = 'genomon_pipeline.dna_pipeline.bam2fastq'
+    Job  = [None -> [[.../tumor/1_1.fastq], [.../tumor/1_2.fastq]]]
+Task enters queue = 'genomon_pipeline.dna_pipeline.link_input_fastq'
+    Job  = [None -> [[.../normal/1_1.fq], [.../normal/1_2.fq]]]
+Your job: bam2fastq_20171226_053331_375924 has been submitted at Date/Time: 2017-12-26 05:33:31
+Job: bam2fastq_20171226_053331_375924 finished at Date/Time: 2017-12-26 05:33:32
+    Job  = [None -> [[.../tumor/1_1.fastq], [.../tumor/1_2.fastq]]] completed
+Completed Task = 'genomon_pipeline.dna_pipeline.bam2fastq'
+    Job  = [None -> [[.../normal/1_1.fq], [.../normal/1_2.fq]]] completed
+Completed Task = 'genomon_pipeline.dna_pipeline.link_input_fastq'
+Task enters queue = 'genomon_pipeline.dna_pipeline.split_files'
+    Job  = [[[.../normal/1_1.fq], [.../normal/1_2.fq]] -> .../normal/*_*.fastq_split, .../fastq/normal]
+    Job  = [[[.../tumor/1_1.fastq], [.../tumor/1_2.fastq]] -> .../tumor/*_*.fastq_split, .../fastq/tumor]
+Your job: fastq_splitter_20171226_053333_714298 has been submitted at Date/Time: 2017-12-26 05:33:33
+Job: fastq_splitter_20171226_053333_714298 finished at Date/Time: 2017-12-26 05:33:34
+    Job  = [[[.../normal/1_1.fq], [.../normal/1_2.fq]] -> .../normal/*_*.fastq_split, .../fastq/normal] completed
+Your job: fastq_splitter_20171226_053334_657880 has been submitted at Date/Time: 2017-12-26 05:33:34
+Job: fastq_splitter_20171226_053334_657880 finished at Date/Time: 2017-12-26 05:33:34
+    Job  = [[[.../tumor/1_1.fastq], [.../tumor/1_2.fastq]] -> .../tumor/*_*.fastq_split, .../fast
+（省略）
+```
+
+**成功したとき**
+
+レポート(paplot)を作成して終了しています。
+
+```
+Completed Task = 'genomon_pipeline.dna_pipeline.paplot'
+```
+
+**失敗したとき**
+
+Tracebackが出力されます。
+
+```
 Traceback (most recent call last):
   File "/usr/local/bin/genomon_pipeline", line 29, in <module>
     main(args)
@@ -63,22 +61,45 @@ Traceback (most recent call last):
   File "/usr/local/lib/python2.7/site-packages/ruffus/task.py", line 5938, in pipeline_run
     raise job_errors
 ruffus.ruffus_exceptions.RethrownJobError:
+
+
+
+Original exception:
+
+    Exception #1
+      'exceptions.RuntimeError(The batch job failed: /work/output_dna/script/normal/bwa_align_20171226_053106_193426.sh.1)' raised in ...
+       Task = def genomon_pipeline.dna_pipeline.map_dna_sequence(...):
+       Job  = [[.../normal/1_0000.fastq_split, .../normal/2_0000.fastq_split] -> .../normal/normal_*.sorted.bam, output_dna/fastq/normal, output_dna/bam/normal]
+
+    Traceback (most recent call last):
+      File "/usr/local/lib/python2.7/site-packages/ruffus/task.py", line 751, in run_pooled_job_without_exceptions
+        register_cleanup, touch_files_only)
+      File "/usr/local/lib/python2.7/site-packages/ruffus/task.py", line 567, in job_wrapper_io_files
+        ret_val = user_defined_work_func(*params)
+      File "/usr/local/lib/python2.7/site-packages/genomon_pipeline/dna_pipeline.py", line 448, in map_dna_sequence
+        bwa_align.task_exec(arguments, run_conf.project_root + '/log/' + sample_name , run_conf.project_root + '/script/' + sample_name, max_task_id)
+      File "/usr/local/lib/python2.7/site-packages/genomon_pipeline/stage_task.py", line 45, in task_exec
+        raise RuntimeError("The batch job failed: %s.%d" % (shell_script_full_path, i+1))
+    RuntimeError: The batch job failed: /work/output_dna/script/normal/bwa_align_20171226_053106_193426.sh.1
 ```
 
+この例ではスクリプト "/work/output_dna/script/normal/bwa_align_20171226_053106_193426.sh.1" が失敗したことが分かります。<br>
+ログは "/work/output_dna/log/normal/bwa_align_20171226_053106_193426.log" に出力されていますので、エラー内容を確認し、対応します。<br>
+メモリ不足で落ちているときは "Kill" と出力されていることが多いです。
+
+
+参考：[本家のトラブルシューティング](http://genomon.readthedocs.io/ja/latest/man_trouble.html#job-log) <br>
+※スパコン上での実行を想定していますので、ジョブの管理方法等はローカルマシンと異なります。
 
 ## Advanced
 
-Genomonが実行環境として本来想定しているのは、メモリやディスクなどの資源を潤沢に積んだスーパーコンピュータですので、ローカルマシンで動作させようとすると少し手を打つ必要があります。
-
-また、ほとんどの解析ステージで5.3Gbyteの実行メモリを必要としますので、
+サンプルデータでの解析が成功してからお試しください。
 
 ### 並列数を上げる
 
 Genomonは複数サンプルを同時に解析できますが、並列数はマシンのコア数に依存しますので、デフォルトで1にしています。
 
-並列数を上げるには実行時、以下のように設定します。
-
-以下は2並列にする場合です。
+並列数を上げるには実行時、以下のように設定します。（2並列にする場合）
 
 ```
 genomon_pipeline dna /work/sample.csv /work/output /work/dna_exome_genomon.cfg \
@@ -87,6 +108,11 @@ genomon_pipeline dna /work/sample.csv /work/output /work/dna_exome_genomon.cfg \
 
 なお、[HGC](https://supcom.hgc.jp/japanese/)では50~100並列で実行できます。
 
+
+### アノテーションを付ける
+
+サンプルデータではアノテーションを付けていません。
+"{ダウンロードしたリファレンスディレクトリ}/annovar/README.md" を参照してインストールを行ってください。
 
 ## うまくいかないときの対処法
 

@@ -44,7 +44,10 @@ ${任意の場所}
 ### 3. docker コンテナのコンソールで GenomonPipeline (DNA) を実行します。
 
 ```
-genomon_pipeline dna /database/sample/dna/sample.csv /output_dna /database/config/dna_exome_genomon.cfg
+genomon_pipeline dna \
+  /database/sample/dna/sample.csv \
+  /output_dna \
+  /database/config/dna_exome_genomon.cfg
 mv /output_dna /work/
 ```
 
@@ -61,7 +64,10 @@ mv /output_dna /work/
 ### 4. docker コンテナのコンソールで GenomonPipeline (RNA) を実行します。
 
 ```
-genomon_pipeline rna /database/sample/rna/sample.csv /work/output_rna /database/config/rna_genomon.cfg
+genomon_pipeline rna \
+  /database/sample/rna/sample.csv \
+  /work/output_rna \
+  /database/config/rna_genomon.cfg
 ```
 
 出力を確認します
@@ -82,8 +88,8 @@ genomon_pipeline rna /database/sample/rna/sample.csv /work/output_rna /database/
 
 ```
 $ docker ps
-CONTAINER ID IMAGE                  COMMAND      CREATED     STATUS              PORTS  NAMES
-e876cfeadfdb aokad/genomon2:latest  "/bin/bash"  4 days ago  Up (0) 4 hours ago         ${CONTAINER_NAME}
+CONTAINER ID IMAGE                 (省略) NAMES
+e876cfeadfdb aokad/genomon2:latest  ...   ${CONTAINER_NAME}
 
 $ docker stop ${CONTAINER_NAME}
 ```
@@ -92,8 +98,8 @@ $ docker stop ${CONTAINER_NAME}
 
 ```
 $ docker ps -a
-CONTAINER ID IMAGE                  COMMAND      CREATED     STATUS                 PORTS  NAMES
-e876cfeadfdb aokad/genomon2:latest  "/bin/bash"  4 days ago  Exited (0) 4 days ago         ${CONTAINER_NAME}
+CONTAINER ID IMAGE                 (省略) NAMES
+e876cfeadfdb aokad/genomon2:latest  ...   ${CONTAINER_NAME}
 
 $ docker start ${CONTAINER_NAME}
 
@@ -108,8 +114,8 @@ $ docker stop ${CONTAINER_NAME}
 $ docker rm ${CONTAINER_NAME}
 
 $ docker images
-REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
-aokad/genomon2      latest              ${IMAGE_ID}         4 days ago          5.16GB
+REPOSITORY      TAG    IMAGE ID    (省略)
+aokad/genomon2  latest ${IMAGE_ID}  ...  
 
 $ docker rmi ${IMAGE_ID}
 ```
@@ -140,7 +146,10 @@ $ docker run -it -v ${database}:/database -v ${work}:/work aokad/Genomon2:latest
 exomeの実行例
 
 ```
-# genomon_pipeline dna /work/sample.csv /work/output /database/config/dna_exome_genomon.cfg
+# genomon_pipeline dna \
+  /work/sample.csv \
+  /work/output \
+  /database/config/dna_exome_genomon.cfg
 ```
 
  - [dna解析の場合](http://genomon.readthedocs.io/ja/latest/dna_command.html)
@@ -149,12 +158,12 @@ exomeの実行例
 なお、/database/config/ ディレクトリに各種サンプル毎のパイプライン設定ファイルを用意しています。
 必要に応じてご使用下さい。
 
- - dna_exome_genomon.cfg...exome
- - dna_target_genomon.cfg...TARGET
- - dna_wgs_genomon.cfg...whole genome shotgun (WGS)
- - rna_genomon.cfg...RNA
- - paplot/paplot_dna.cfg...レポート出力機能 (paplot) 設定ファイル(DNA用)
- - paplot/paplot_rna.cfg...レポート出力機能 (paplot) 設定ファイル(RNA用)
+|file                  |type                       |
+|:---------------------|:--------------------------|
+|dna_exome_genomon.cfg |exome                      |
+|dna_target_genomon.cfg|TARGET                     |
+|dna_wgs_genomon.cfg   |whole genome shotgun (WGS) |
+|rna_genomon.cfg       |RNA                        |
 
 ### 4. 出力を確認します
 
