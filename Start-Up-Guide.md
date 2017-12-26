@@ -14,7 +14,8 @@ docker pull aokad/Genomon2:latest
 
 ### 3. データベースをダウンロードします。
 
-[ここ](https://genomon-portal.hgc.jp/data/_GRCh37.zip) からGenomonで使用するデータベースをダウンロードし、ローカルマシンの任意の場所に解凍します。
+[ここ](https://genomon-portal.hgc.jp/data/_GRCh37.zip) からGenomonで使用するデータベースをダウンロードし、ローカルマシンの任意の場所に解凍します。<br>
+※約 30Gbyte あります。
 
 ## クイックスタート
 
