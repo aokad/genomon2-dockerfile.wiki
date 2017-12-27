@@ -9,7 +9,7 @@
 コンソールで以下のように実行します。
 
 ```
-docker pull aokad/Genomon2:latest
+docker pull aokad/genomon2:latest
 ```
 
 ### 3. データベースをダウンロードします。
@@ -24,7 +24,7 @@ docker pull aokad/Genomon2:latest
 ${database}にはダウンロードしたデータベースのディレクトリ、${work}には任意のディレクトリを指定します。
 
 ```
-$ docker run -it -v ${database}:/database -v ${work}:/work aokad/Genomon2:latest
+$ docker run -it -v ${database}:/database -v ${work}:/work aokad/genomon2:latest
 ```
 
 ※1：windowsでのパスの書き方
