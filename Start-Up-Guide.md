@@ -81,7 +81,7 @@ genomon_pipeline rna \
 
 [RNA 解析の出力](http://genomon.readthedocs.io/ja/latest/rna_output_info.html)
 
-ご自分のサンプルを使用するには次の章を参照してください。
+ご自分のサンプルを使用するには [次の章](https://github.com/aokad/genomon2-dockerfile/wiki/Start-Up-Guide#%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95) を参照してください。
 
 ### 5. 片付け
 
