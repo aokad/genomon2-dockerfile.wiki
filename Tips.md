@@ -42,7 +42,7 @@ Job: fastq_splitter_20171226_053334_657880 finished at Date/Time: 2017-12-26 05:
 
 **成功したとき**
 
-レポート (paplot) を作成して終了しています。
+レポート (paplot) を作成して終了します。
 
 ```
 Completed Task = 'genomon_pipeline.dna_pipeline.paplot'
@@ -98,13 +98,13 @@ RuntimeError: The batch job failed: /work/output_dna/script/normal/bwa_align_201
 
 ## うまくいかないときの対処法
 
-Genomon が実行環境として本来想定しているのは、メモリやディスクなどの資源を潤沢に積んだスーパーコンピュータですので、ローカルマシンで動作させようとすると少し手を打つ必要があります。
+genomon_pipeline が実行環境として本来想定しているのは、メモリやディスクなどの資源を潤沢に積んだスーパーコンピュータですので、ローカルマシンで動作させようとすると少し手を打つ必要があります。
 
-また、ほとんどの解析ステージで5.3Gbyteの実行メモリを必要としますので、相応のスペックのマシンを用意する必要があります。
+また、各種解析では 5Gbyte の実行メモリを必要としますので、相応のスペックのマシンを用意する必要があります。
 
 ### 解析だけしたい
 
-解析後レポートを作成しますが、不要であれば設定ファイルでOFFにします。
+解析後レポートを作成しますが、不要であれば設定ファイルで OFF にします。
 
 genomon.cfg
 ```
@@ -114,7 +114,7 @@ enable = True --> Falseに変更
 
 ### アライメントできない
 
-GenomonではRNAシーケンスデータのアライメントにSTARというツールを使用していますが、STARを動かすためには以下のリソースが必要です。
+genomon_pipeline では RNA シーケンスデータのアライメントに [STAR](https://github.com/alexdobin/STAR) というツールを使用していますが、STAR を動かすためには以下のリソースが必要です。
 
 ```
 HARDWARE/SOFTWARE REQUIREMENTS
@@ -126,29 +126,28 @@ HARDWARE/SOFTWARE REQUIREMENTS
 
 参考：https://github.com/alexdobin/STAR
 
-リソースが足りない場合はSTARによるアライメントは別環境で行い、作成したbamファイルを入力データとしてご使用ください。
+リソースが足りない場合は STAR によるアライメントは別環境で行い、作成した bam ファイルを入力データとしてご使用ください。
 
 [RNA サンプル設定ファイルについて](http://genomon.readthedocs.io/ja/latest/rna_sample_csv.html)
 
-また、DNAシーケンスデータも同様にアライメント後のbamファイルを入力データとして使用することができます。
+また、DNA シーケンスデータも同様にアライメント後の bam ファイルを入力データとして使用することができます。
 
 [DNA サンプル設定ファイルについて](http://genomon.readthedocs.io/ja/latest/dna_sample_csv.html)
 
 ### 出力エラー
 
-マウントした領域 "/work" をgenomon_pipleine の出力に指定しているとエラーになることがあります。
+docker コンテナにマウントした領域 `/work` を genomon_pipleine の出力に指定しているとエラーになることがあります。
 
-まず、以下のようにルートディレクトリ等コンテナ内部の領域に出力した後、"/work" に mv してみてください。
+まず、以下のようにルートディレクトリ等コンテナ内部の領域に出力した後、`/work` ディレクトリに mv してみてください。
 
 ```
 genomon_pipeline dna /work/sample.csv /output /work/dna_exome_genomon.cfg
 mv /output /work/
 ```
 
-
 ### 表示される時刻がおかしい
 
-配布しているdockerイメージではタイムゾーンの設定をしていませんので、標準時刻が表示されます。
+配布している docker イメージではタイムゾーンの設定をしていませんので、標準時刻が表示されます。
 
 
 
