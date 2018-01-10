@@ -113,7 +113,7 @@ Windows の場合：<br>
 
 Mac の場合：<br>ローカルマシンのタスクバーで「docker」をクリック → 「Preferences...」→「Advanced」とたどって「Memory」を増やしたのち、「Apply & Restart」
 
-[!capture](img/docker_setting_mac.png)
+![capture](img/docker_setting_mac.png)
 
 コンテナを再開 (start) します。
 
