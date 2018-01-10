@@ -36,7 +36,7 @@ ${database} にはダウンロードしたデータベースのディレクト�
 $ docker run -it -v ${database}:/database -v ${work}:/work aokad/genomon2:latest
 ```
 
-※1：windowsでのパスの書き方
+※1：windows でのパスの書き方
 
 "C:\Users\Okada\Desktop\test" を指定する場合 `/c/Users/Okada/Desktop/test` と記述します。
 
@@ -51,7 +51,7 @@ ${任意の場所}
          (...省略)
 ```
 
-### 3. docker コンテナのコンソールで GenomonPipeline (DNA) を実行します。
+### 2. docker コンテナのコンソールで GenomonPipeline (DNA) を実行します。
 
 ```
 genomon_pipeline dna \
@@ -71,7 +71,7 @@ mv /output_dna /work/
 
 [DNA 解析の出力](http://genomon.readthedocs.io/ja/latest/dna_output_info.html)
 
-### 4. docker コンテナのコンソールで GenomonPipeline (RNA) を実行します。
+### 3. docker コンテナのコンソールで GenomonPipeline (RNA) を実行します。
 
 ```
 genomon_pipeline rna \
@@ -92,7 +92,7 @@ genomon_pipeline rna \
 
 ご自分のサンプルを使用するには [次の章](https://github.com/aokad/genomon2-dockerfile/wiki/Start-Up-Guide#%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95) を参照してください。
 
-### 5. 片付け
+### 4. 片付け
 
 #### 使用済みの docker コンテナを停止します。
 
