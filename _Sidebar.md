@@ -6,7 +6,6 @@
 
 # Tips
  - [コンソール出力の読み方](https://github.com/aokad/genomon2-dockerfile/wiki/Tips#%E3%82%B3%E3%83%B3%E3%82%BD%E3%83%BC%E3%83%AB%E5%87%BA%E5%8A%9B%E3%81%AE%E8%AA%AD%E3%81%BF%E6%96%B9)
- - [Advanced](https://github.com/aokad/genomon2-dockerfile/wiki/Tips#advanced)
  - [うまくいかないときの対処法](https://github.com/aokad/genomon2-dockerfile/wiki/Tips#%E3%81%86%E3%81%BE%E3%81%8F%E3%81%84%E3%81%8B%E3%81%AA%E3%81%84%E3%81%A8%E3%81%8D%E3%81%AE%E5%AF%BE%E5%87%A6%E6%B3%95)
 
 # Advanced
