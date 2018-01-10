@@ -1,6 +1,6 @@
 ## コンソール出力の読み方
 
-genomon_pipeline を実行すると、コンソール画面に以下のように出力されます。
+GenomonPipeline を実行すると、コンソール画面に以下のように出力されます。
 
 "Task" とは アライメントや mutation call など、解析の工程を指します。各 Task の解説は [Genomonドキュメント](http://genomon.readthedocs.io/ja/latest/) にてご確認ください。
 
@@ -98,7 +98,7 @@ RuntimeError: The batch job failed: /work/output_dna/script/normal/bwa_align_201
 
 ## うまくいかないときの対処法
 
-genomon_pipeline が実行環境として本来想定しているのは、メモリやディスクなどの資源を潤沢に積んだスーパーコンピュータですので、ローカルマシンで動作させようとすると少し手を打つ必要があります。
+GenomonPipeline が実行環境として本来想定しているのは、メモリやディスクなどの資源を潤沢に積んだスーパーコンピュータですので、ローカルマシンで動作させようとすると少し手を打つ必要があります。
 
 また、各種解析では 5Gbyte の実行メモリを必要としますので、相応のスペックのマシンを用意する必要があります。
 
@@ -114,7 +114,7 @@ enable = True --> Falseに変更
 
 ### アライメントできない
 
-genomon_pipeline では RNA シーケンスデータのアライメントに [STAR](https://github.com/alexdobin/STAR) というツールを使用していますが、STAR を動かすためには以下のリソースが必要です。
+GenomonPipeline では RNA シーケンスデータのアライメントに [STAR](https://github.com/alexdobin/STAR) というツールを使用していますが、STAR を動かすためには以下のリソースが必要です。
 
 ```
 HARDWARE/SOFTWARE REQUIREMENTS
@@ -136,7 +136,7 @@ HARDWARE/SOFTWARE REQUIREMENTS
 
 ### 出力エラー
 
-docker コンテナにマウントした領域 `/work` を genomon_pipleine の出力に指定しているとエラーになることがあります。
+docker コンテナにマウントした領域 `/work` を GenomonPipeline の出力に指定しているとエラーになることがあります。
 
 まず、以下のようにルートディレクトリ等コンテナ内部の領域に出力した後、`/work` ディレクトリに mv してみてください。
 
@@ -148,6 +148,4 @@ mv /output /work/
 ### 表示される時刻がおかしい
 
 配布している docker イメージではタイムゾーンの設定をしていませんので、標準時刻が表示されます。
-
-
 

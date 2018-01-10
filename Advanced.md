@@ -2,7 +2,7 @@
 
 ## 並列数を上げる
 
-genomon_pipeline は複数サンプルを同時に解析できますが、並列数はマシンのコア数に依存しますので、デフォルトで 1 にしています。
+GenomonPipeline は複数サンプルを同時に解析できますが、並列数はマシンのコア数に依存しますので、デフォルトで 1 にしています。
 
 並列数を上げるには実行時、`--multiprocess <PROCESS数>` オプションで設定します
 以下は 2 並列にする場合の実行例です。
@@ -15,7 +15,7 @@ genomon_pipeline dna \
   --multiprocess 2
 ```
 
-なお、[HGC](https://supcom.hgc.jp/japanese/) では 50~100 並列で実行できます。
+なお、[HGC](https://supcom.hgc.jp/japanese/) では 50～100 並列で実行できます。
 
 
 ## アノテーションを付ける

@@ -2,7 +2,7 @@
 
 このプロジェクトは [GenomonPipeline](https://genomon-project.github.io/GenomonPagesR/) を簡単にお試しいただくことを目的としています。
 
-GenomonPipelineのインストールは手間がかかるため、[docker](https://www.docker.com/) を利用してローカルマシンで実行できるようにしました。
+GenomonPipeline のインストールは手間がかかるため、[docker](https://www.docker.com/) を利用してローカルマシンで実行できるようにしました。
 
 **注意**
 

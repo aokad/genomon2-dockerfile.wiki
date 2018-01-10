@@ -4,7 +4,7 @@
 
 [docker](https://www.docker.com/)のページ「Get Docker」から、ご自身のマシンにあったインストールファイルを選択してください。
 
-### 2. Genomonのイメージファイルをダウンロードします。
+### 2. Genomon2 のイメージファイルをダウンロードします。
 
 コンソールで以下のように実行します。
 
@@ -14,13 +14,14 @@ docker pull aokad/genomon2:latest
 
 ### 3. データベースをダウンロードします。
 
-次のどちらかのデータベースをダウンロードします。<br>
-フルセットには Genomon で使用するデータのすべてが用意してありますが、約 30Gbyte あります。<br>
+次のどちらかのデータベース (GRCh37) をダウンロードします。<br>
+フルセット版には GenomonPipeline で使用するほぼすべてのデータが用意してありますが、約 30Gbyte あります。<br>
 軽量版は約 4Gbyteですが、STAR (RNA のアライメントツール) で使用するデータがありません。<br>
+RNA 解析を行う予定があるならフルセット版をダウンロードすることをお勧めします。
 
 ※次の章で説明するクイックスタートを実行する分には軽量版で十分です。
 
- - [フルセット](https://genomon-portal.hgc.jp/data/_GRCh37.zip) 
+ - [フルセット版](https://genomon-portal.hgc.jp/data/_GRCh37.zip) 
  - [軽量版](https://genomon-portal.hgc.jp/data/_GRCh37_noSTAR.zip)
 
 ダウンロードしたらローカルマシンの任意の場所に解凍します。
@@ -29,7 +30,7 @@ docker pull aokad/genomon2:latest
 
 ### 1. Genomon2 コンテナを起動します。
 
-${database}にはダウンロードしたデータベースのディレクトリ、${work}には任意のディレクトリを指定します。
+${database} にはダウンロードしたデータベースのディレクトリ、${work} には任意のディレクトリを指定します。
 
 ```
 $ docker run -it -v ${database}:/database -v ${work}:/work aokad/genomon2:latest
@@ -93,7 +94,7 @@ genomon_pipeline rna \
 
 ### 5. 片付け
 
-#### 使用済みのdocker コンテナを停止します。
+#### 使用済みの docker コンテナを停止します。
 
 ```
 $ docker ps
@@ -103,7 +104,7 @@ e876cfeadfdb aokad/genomon2:latest  ...   ${CONTAINER_NAME}
 $ docker stop ${CONTAINER_NAME}
 ```
 
-#### 停止したdocker コンテナを再開してアタッチします。
+#### 停止した docker コンテナを再開してアタッチします。
 
 ```
 $ docker ps -a
@@ -115,7 +116,7 @@ $ docker start ${CONTAINER_NAME}
 $ docker exec -it ${CONTAINER_NAME} "/bin/bash"
 ```
 
-#### 使用済みのdockerコンテナとdocker imageを削除します。
+#### 使用済みの docker コンテナとdocker image を削除します。
 
 ```
 $ docker stop ${CONTAINER_NAME}
@@ -131,7 +132,7 @@ $ docker rmi ${IMAGE_ID}
 
 ## 使用方法
 
-Genomonの使用方法は本家と同じですので、詳しくは[Genomonドキュメント](http://genomon.readthedocs.io/ja/latest/)を参照してください。
+GenomonPipeline の使用方法は本家と同じですので、詳しくは[Genomonドキュメント](http://genomon.readthedocs.io/ja/latest/)を参照してください。
 
 ### 1. ローカルマシンの任意の場所にシーケンスデータとサンプルシートを準備します。
 
@@ -142,9 +143,9 @@ Genomonの使用方法は本家と同じですので、詳しくは[Genomonド�
 
 シーケンスデータのパスはコンテナから見たパス (/work/ ディレクトリの下) を指定してください。
 
-### 2. Genomon2を起動します。
+### 2. Genomon2 を起動します。
 
-${work}にはシーケンスデータと1.で作成したサンプルシートを置いてください。
+${work} にはシーケンスデータと1.で作成したサンプルシートを置いてください。
 
 ```
 $ docker run -it -v ${database}:/database -v ${work}:/work aokad/Genomon2:latest
@@ -164,7 +165,7 @@ exomeの実行例
  - [dna解析の場合](http://genomon.readthedocs.io/ja/latest/dna_command.html)
  - [rna解析の場合](http://genomon.readthedocs.io/ja/latest/rna_command.html)
 
-なお、/database/config/ ディレクトリに各種サンプル毎のパイプライン設定ファイルを用意しています。
+`/database/config/` ディレクトリに各種サンプル毎のパイプライン設定ファイルを用意しています。
 必要に応じてご使用下さい。
 
 |file                  |type                       |
