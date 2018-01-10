@@ -1,13 +1,13 @@
 ## コンソール出力の読み方
 
-genomon_pipelineを実行すると、コンソール画面に以下のように出力されます。
+genomon_pipeline を実行すると、コンソール画面に以下のように出力されます。
 
-"Task" とは アライメントや mutation callなど、解析の工程を指します。各Taskの解説は[Genomonドキュメント](http://genomon.readthedocs.io/ja/latest/)にてご確認ください。
+"Task" とは アライメントや mutation call など、解析の工程を指します。各 Task の解説は [Genomonドキュメント](http://genomon.readthedocs.io/ja/latest/) にてご確認ください。
 
  - [dna解析の場合](http://genomon.readthedocs.io/ja/latest/dna_workflow.html)
  - [rna解析の場合](http://genomon.readthedocs.io/ja/latest/rna_workflow.html)
 
-"Job" とは各Taskにおけるサンプル毎の実際の解析処理です。
+"Job" とは各 Task におけるサンプル毎の実際の解析処理です。
 
 以下は実際にサンプルを解析したときの例です。
 
@@ -83,10 +83,15 @@ Original exception:
     RuntimeError: The batch job failed: /work/output_dna/script/normal/bwa_align_20171226_053106_193426.sh.1
 ```
 
-この例ではスクリプト "/work/output_dna/script/normal/bwa_align_20171226_053106_193426.sh.1" が失敗したことが分かります。<br>
-ログは "/work/output_dna/log/normal/bwa_align_20171226_053106_193426.log" に出力されていますので、エラー内容を確認し、対応します。<br>
-メモリ不足で落ちているときは "Kill" と出力されていることが多いです。
+一番最後の行を見てください。
 
+```
+RuntimeError: The batch job failed: /work/output_dna/script/normal/bwa_align_20171226_053106_193426.sh.1
+```
+
+スクリプト "/work/output_dna/script/normal/bwa_align_20171226_053106_193426.sh.1" が失敗したことが分かります。<br>
+このログは "/work/output_dna/log/normal/bwa_align_20171226_053106_193426.log" に出力されていますので、エラー内容を確認し、対応します。<br>
+メモリ不足で落ちているときは "Kill" と出力されていることが多いです。
 
 参考：[本家のトラブルシューティング](http://genomon.readthedocs.io/ja/latest/man_trouble.html#job-log) <br>
 ※リンク先のドキュメントはスパコン上での実行を想定していますので、ジョブの管理方法等はローカルマシンと異なります。
@@ -97,13 +102,17 @@ Original exception:
 
 ### 並列数を上げる
 
-Genomonは複数サンプルを同時に解析できますが、並列数はマシンのコア数に依存しますので、デフォルトで1にしています。
+genomon_pipeline は複数サンプルを同時に解析できますが、並列数はマシンのコア数に依存しますので、デフォルトで 1 にしています。
 
-並列数を上げるには実行時、以下のように設定します。（2並列にする場合）
+並列数を上げるには実行時、`--multiprocess <PROCESS数>` オプションで設定します
+以下は 2 並列にする場合の実行例です。
 
 ```
-genomon_pipeline dna /work/sample.csv /work/output /work/dna_exome_genomon.cfg \
---multiprocess 2
+genomon_pipeline dna \
+  /database/sample/dna/sample.csv \
+  /work/output \
+  /database/config/dna_exome_genomon.cfg \
+  --multiprocess 2
 ```
 
 なお、[HGC](https://supcom.hgc.jp/japanese/) では 50~100 並列で実行できます。
@@ -113,6 +122,15 @@ genomon_pipeline dna /work/sample.csv /work/output /work/dna_exome_genomon.cfg \
 
 サンプルデータではアノテーションを付けていません。
 "{ダウンロードしたリファレンスディレクトリ}/annovar/README.md" を参照してインストールを行ってください。
+
+### GRCh37以外のリファレンスデータを使用したい
+
+[Genomonドキュメント - リファレンスゲノムの変更方法](http://genomon.readthedocs.io/ja/latest/install_reference.html) を参考にリファレンスデータを用意し、genomon.cfg にパスを指定してください。
+
+なお、上記ドキュメントは HGC スパコンでの実行を前提に記載していますので、以下を読み替えてご利用ください。
+
+ - ベースとなるパイプライン設定ファイルは `/work/config/dna_exome_genomon.cfg` もしくは `/work/config/rna_genomon.cfg` をご使用ください。
+ - 変換に使用する各ツールは `/tools` ディレクトリの下にあります。
 
 ## うまくいかないときの対処法
 
