@@ -21,8 +21,8 @@ RNA 解析を行う予定があるならフルセット版をダウンロード�
 
 ※次の章で説明するクイックスタートを実行する分には軽量版で十分です。
 
- - [フルセット版](https://genomon-portal.hgc.jp/data/_GRCh37.zip) 
- - [軽量版](https://genomon-portal.hgc.jp/data/_GRCh37_noSTAR.zip)
+ - [フルセット版](https://genomon-portal.hgc.jp/data/_GRCh37.zip) (約 30Gbyte )
+ - [軽量版](https://genomon-portal.hgc.jp/data/_GRCh37_noSTAR.zip) (約 4Gbyte )
 
 ダウンロードしたらローカルマシンの任意の場所に解凍します。
 
