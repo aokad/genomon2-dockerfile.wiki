@@ -102,6 +102,21 @@ GenomonPipeline が実行環境として本来想定しているのは、メモ�
 
 また、各種解析では 5Gbyte の実行メモリを必要としますので、相応のスペックのマシンを用意する必要があります。
 
+### docker の割り当てメモリを増やす
+
+**注意** docker にすべてのメモリや CPU を割り当てないでください。ローカルマシンが動作しなくなる可能性があります。
+
+まず、docker すべてのコンテナを停止 (stop) しておきます。可能であれば再作成したほうが良いです。
+
+Windows の場合：<br>
+ローカルマシンのタスクバーで「docker」を右クリック → 「Settings...」→「Advanced」とたどって「Memory」を増やしたのち、「Apply」
+
+Mac の場合：<br>ローカルマシンのタスクバーで「docker」をクリック → 「Preferences...」→「Advanced」とたどって「Memory」を増やしたのち、「Apply & Restart」
+
+[!capture](img/docker_setting_mac.png)
+
+コンテナを再開 (start) します。
+
 ### 解析だけしたい
 
 解析後レポートを作成しますが、不要であれば設定ファイルで OFF にします。
