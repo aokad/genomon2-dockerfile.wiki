@@ -14,8 +14,16 @@ docker pull aokad/genomon2:latest
 
 ### 3. データベースをダウンロードします。
 
-[ここ](https://genomon-portal.hgc.jp/data/_GRCh37.zip) からGenomonで使用するデータベースをダウンロードし、ローカルマシンの任意の場所に解凍します。<br>
-※約 30Gbyte あります。
+次のどちらかのデータベースをダウンロードします。<br>
+フルセットには Genomon で使用するデータのすべてが用意してありますが、約 30Gbyte あります。<br>
+軽量版は約 4Gbyteですが、STAR (RNA のアライメントツール) で使用するデータがありません。<br>
+
+※次の章で説明するクイックスタートを実行する分には軽量版で十分です。
+
+ - [フルセット](https://genomon-portal.hgc.jp/data/_GRCh37.zip) 
+ - [軽量版](https://genomon-portal.hgc.jp/data/_GRCh37_noSTAR.zip)
+
+ダウンロードしたらローカルマシンの任意の場所に解凍します。
 
 ## クイックスタート
 
