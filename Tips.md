@@ -2,12 +2,12 @@
 
 genomon_pipelineを実行すると、コンソール画面に以下のように出力されます。
 
-Taskとは解析の工程を指します。各工程の解説は[Genomonドキュメント](http://genomon.readthedocs.io/ja/latest/)にてご確認ください。
+"Task" とは アライメントや mutation callなど、解析の工程を指します。各Taskの解説は[Genomonドキュメント](http://genomon.readthedocs.io/ja/latest/)にてご確認ください。
 
  - [dna解析の場合](http://genomon.readthedocs.io/ja/latest/dna_workflow.html)
  - [rna解析の場合](http://genomon.readthedocs.io/ja/latest/rna_workflow.html)
 
-Jobとは各Taskにおけるサンプル毎の実際の解析処理です。
+"Job" とは各Taskにおけるサンプル毎の実際の解析処理です。
 
 以下は実際にサンプルを解析したときの例です。
 
@@ -42,7 +42,7 @@ Job: fastq_splitter_20171226_053334_657880 finished at Date/Time: 2017-12-26 05:
 
 **成功したとき**
 
-レポート(paplot)を作成して終了しています。
+レポート (paplot) を作成して終了しています。
 
 ```
 Completed Task = 'genomon_pipeline.dna_pipeline.paplot'
@@ -50,7 +50,7 @@ Completed Task = 'genomon_pipeline.dna_pipeline.paplot'
 
 **失敗したとき**
 
-Tracebackが出力されます。
+Traceback が出力されます。
 
 ```
 Traceback (most recent call last):
@@ -89,7 +89,7 @@ Original exception:
 
 
 参考：[本家のトラブルシューティング](http://genomon.readthedocs.io/ja/latest/man_trouble.html#job-log) <br>
-※スパコン上での実行を想定していますので、ジョブの管理方法等はローカルマシンと異なります。
+※リンク先のドキュメントはスパコン上での実行を想定していますので、ジョブの管理方法等はローカルマシンと異なります。
 
 ## Advanced
 
@@ -106,7 +106,7 @@ genomon_pipeline dna /work/sample.csv /work/output /work/dna_exome_genomon.cfg \
 --multiprocess 2
 ```
 
-なお、[HGC](https://supcom.hgc.jp/japanese/)では50~100並列で実行できます。
+なお、[HGC](https://supcom.hgc.jp/japanese/) では 50~100 並列で実行できます。
 
 
 ### アノテーションを付ける
@@ -116,7 +116,7 @@ genomon_pipeline dna /work/sample.csv /work/output /work/dna_exome_genomon.cfg \
 
 ## うまくいかないときの対処法
 
-Genomonが実行環境として本来想定しているのは、メモリやディスクなどの資源を潤沢に積んだスーパーコンピュータですので、ローカルマシンで動作させようとすると少し手を打つ必要があります。
+Genomon が実行環境として本来想定しているのは、メモリやディスクなどの資源を潤沢に積んだスーパーコンピュータですので、ローカルマシンで動作させようとすると少し手を打つ必要があります。
 
 また、ほとんどの解析ステージで5.3Gbyteの実行メモリを必要としますので、相応のスペックのマシンを用意する必要があります。
 
